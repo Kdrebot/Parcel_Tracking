@@ -1,184 +1,166 @@
-.counter {
-  font-size: 16px;
-  padding: 5px 10px;
-  border-radius: 5px;
-  color: var(--accent);
-  background: var(--accent-bg);
-  border: 2px solid transparent;
-  transition: border-color 0.3s;
-  margin-bottom: 24px;
+/* Navigation Bar */
 
-  &:hover {
-    border-color: var(--accent-border);
-  }
-  &:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
-}
-
-.hero {
-  position: relative;
-
-  .base,
-  .framework,
-  .vite {
-    inset-inline: 0;
-    margin: 0 auto;
-  }
-
-  .base {
-    width: 170px;
-    position: relative;
-    z-index: 0;
-  }
-
-  .framework,
-  .vite {
-    position: absolute;
-  }
-
-  .framework {
-    z-index: 1;
-    top: 34px;
-    height: 28px;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg)
-      scale(1.4);
-  }
-
-  .vite {
-    z-index: 0;
-    top: 107px;
-    height: 26px;
-    width: auto;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg)
-      scale(0.8);
-  }
-}
-
-#center {
+.navBar {
   display: flex;
-  flex-direction: column;
-  gap: 25px;
-  place-content: center;
-  place-items: center;
-  flex-grow: 1;
-
-  @media (max-width: 1024px) {
-    padding: 32px 20px 24px;
-    gap: 18px;
-  }
+  justify-content: space-between;
+  align-items: center;
+  background-color: #b71924;
+  color: white;
+  padding: 20px 40px;
 }
 
-#next-steps {
-  display: flex;
-  border-top: 1px solid var(--border);
-  text-align: left;
-
-  & > div {
-    flex: 1 1 0;
-    padding: 32px;
-    @media (max-width: 1024px) {
-      padding: 24px 20px;
-    }
-  }
-
-  .icon {
-    margin-bottom: 16px;
-    width: 22px;
-    height: 22px;
-  }
-
-  @media (max-width: 1024px) {
-    flex-direction: column;
-    text-align: center;
-  }
+.navBar h1 {
+  margin: 0;
+  font-size: 28px;
 }
 
-#docs {
-  border-right: 1px solid var(--border);
-
-  @media (max-width: 1024px) {
-    border-right: none;
-    border-bottom: 1px solid var(--border);
-  }
+.navBar p {
+  margin: 5px 0 0;
+  font-size: 14px;
 }
 
-#next-steps ul {
-  list-style: none;
-  padding: 0;
-  display: flex;
-  gap: 8px;
-  margin: 32px 0 0;
+/* Main Container */
 
-  .logo {
-    height: 18px;
-  }
-
-  a {
-    color: var(--text-h);
-    font-size: 16px;
-    border-radius: 6px;
-    background: var(--social-bg);
-    display: flex;
-    padding: 6px 12px;
-    align-items: center;
-    gap: 8px;
-    text-decoration: none;
-    transition: box-shadow 0.3s;
-
-    &:hover {
-      box-shadow: var(--shadow);
-    }
-    .button-icon {
-      height: 18px;
-      width: 18px;
-    }
-  }
-
-  @media (max-width: 1024px) {
-    margin-top: 20px;
-    flex-wrap: wrap;
-    justify-content: center;
-
-    li {
-      flex: 1 1 calc(50% - 8px);
-    }
-
-    a {
-      width: 100%;
-      justify-content: center;
-      box-sizing: border-box;
-    }
-  }
+.mainContainer {
+  max-width: 1600px;
+  margin: auto;
+  padding: 30px;
 }
 
-#spacer {
-  height: 88px;
-  border-top: 1px solid var(--border);
-  @media (max-width: 1024px) {
-    height: 48px;
-  }
+.pageHeading h2 {
+  margin-bottom: 5px;
 }
 
-.ticks {
-  position: relative;
+.pageHeading p {
+  color: #64748b;
+  margin-top: 0;
+}
+
+/* Dashboard */
+
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 15px;
+  margin: 25px 0;
+}
+
+.statCard {
+  background-color: white;
+  border-radius: 8px;
+  padding: 20px;
+  border-left: 5px solid #64748b;
+  box-shadow: 0 2px 5px #00000010;
+}
+
+.statCard h3 {
+  font-size: 14px;
+  color: #64748b;
+  margin: 0;
+}
+
+.statCard p {
+  font-size: 32px;
+  font-weight: bold;
+  margin: 15px 0 0;
+}
+
+.statCard.inTransit {
+  border-color: #2563eb;
+}
+
+.statCard.outForDelivery {
+  border-color: #d97706;
+}
+
+.statCard.delivered {
+  border-color: #16a34a;
+}
+
+.statCard.delayed {
+  border-color: #dc2626;
+}
+
+/* Parcel Table */
+
+.parcelTableContainer {
+  background-color: white;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 5px #00000010;
+}
+
+.parcelTableContainer h2 {
+  margin-top: 0;
+}
+
+.tableWrapper {
+  overflow-x: auto;
+}
+
+.parcelTable {
   width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+}
 
-  &::before,
-  &::after {
-    content: '';
-    position: absolute;
-    top: -4.5px;
-    border: 5px solid transparent;
-  }
+.parcelTable th {
+  background-color: #f1f5f9;
+  padding: 15px;
+  white-space: nowrap;
+}
 
-  &::before {
-    left: 0;
-    border-left-color: var(--border);
-  }
-  &::after {
-    right: 0;
-    border-right-color: var(--border);
-  }
+.parcelTable td {
+  padding: 15px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.parcelTable tr:hover {
+  background-color: #f8fafc;
+}
+
+/* Parcel Statuses */
+
+.status {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.status.processing {
+  background-color: #e2e8f0;
+  color: #475569;
+}
+
+.status.in-transit {
+  background-color: #dbeafe;
+  color: #1d4ed8;
+}
+
+.status.out-for-delivery {
+  background-color: #fef3c7;
+  color: #b45309;
+}
+
+.status.delivered {
+  background-color: #dcfce7;
+  color: #15803d;
+}
+
+.status.delayed {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+
+.emptyMessage {
+  text-align: center;
+  color: #64748b;
+}
+
+.errorMessage {
+  color: #b91c1c;
 }
